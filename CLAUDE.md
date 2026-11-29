@@ -250,6 +250,14 @@ Merge only after you review the diff (see Security rules). Check
   (`A8 92`) and tuner (`A9 82`) packets: no unknown packet. No jump to Multi
   Stereo from 6 to 13 Nov. The update restart turned debug logging off; it
   was turned on again on 13 Nov. Installed version `bf9c175` (fork change 15).
+- 29 Nov 2026: fork change 16 (`c3f18bb`) installed through Marketplace,
+  with HA Core 2026.11.3. After the restart the integration loaded and the
+  `CONN_CLASS_LOCAL_PUSH` warning is gone. The 13–29 Nov debug log (about
+  6,300 lines) has no unknown packet. No unexplained sound mode jump since
+  6 Nov: the only change was Peter's own, to Multi Stereo from HA on 21 Nov.
+  Debug logging on again after the restart. Upstream `peteS-UK/sonyavr`
+  published a v2.0.0 release (Marketplace shows it, updated 22 Nov 2026);
+  not reviewed or merged (see Sync with upstream).
 
 ## Known issues
 
@@ -271,7 +279,10 @@ Merge only after you review the diff (see Security rules). Check
   (`update.sony_avr_update` offered `108be03`, installed `bf9c175`). Updates
   from Marketplace failed ("Open the Marketplace and read the warning first")
   until Peter accepted its risk notice on 13 Nov 2026 (it shows only on
-  Settings → Marketplace). No update installed through Marketplace yet.
+  Settings → Marketplace). Marketplace installed `c3f18bb` on 29 Nov 2026.
+  It sees a new commit only after it rechecks the repository; to see it at
+  once, use WebSocket `marketplace/repository/refresh` with the repository id
+  (`1443424631`, from `marketplace/repositories/list`).
 - **Second AVR device in HA.** HA also has a DLNA Digital Media Renderer
   device for the same AVR ("Family Room Receiver",
   `media_player.str_dn1040_6274c9`). It is a different integration (media
