@@ -143,7 +143,8 @@ async def async_check_connection(host: str, port: int) -> None:
 
 
 class SonyAVRConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_PUSH
+    # Fork change 16: no CONNECTION_CLASS. CONN_CLASS_LOCAL_PUSH is deprecated (removed in HA
+    # 2027.5); manifest.json's iot_class says the same thing.
 
     async def async_step_user(self, user_input=None):
         """Invoked when a user initiates a flow via the user interface."""

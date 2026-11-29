@@ -116,6 +116,7 @@ Protocol notes:
 | 13 | Startup probe without mute or input commands. First the status request (input, power, mute). If the AVR does not answer it, one volume down (power and volume only; input and mute stay unknown until the AVR reports them). The volume probe is not sent twice within 10 s. | Upstream sent mute then unmute (1 s of silence, and a muted AVR became unmuted). Its input up and down step sent nothing (it needs a known input), so it only waited 4 s. |
 | 14 | The first volume report does not set mute to off. | Upstream treats a volume increase as "unmuted", and the first report counted as an increase from 0. Upstream hid this with the mute probe. |
 | 15 | No startup volume probe while the AVR is muted (the volume stays unknown until the AVR reports it). | A volume command cancels mute on the STR-DN1040, so the probe unmuted a muted AVR (live test, 4 Nov 2026). |
+| 16 | `config_flow.py` no longer sets `CONNECTION_CLASS`. | HA 2026.11 warned that `CONN_CLASS_LOCAL_PUSH` is deprecated and goes in HA 2027.5.0. `manifest.json` already has `"iot_class": "local_push"`. |
 
 The splitter only changes a read when the whole read divides exactly into
 valid packets. In all other cases it passes the read unchanged (upstream
@@ -271,10 +272,6 @@ Merge only after you review the diff (see Security rules). Check
   from Marketplace failed ("Open the Marketplace and read the warning first")
   until Peter accepted its risk notice on 13 Nov 2026 (it shows only on
   Settings → Marketplace). No update installed through Marketplace yet.
-- **Deprecated constant.** HA 2026.11 logs a warning that
-  `config_flow.py` uses `CONN_CLASS_LOCAL_PUSH` (`CONNECTION_CLASS = ...`),
-  which HA removes in 2027.5.0. Remove that line before then (upstream code;
-  HA no longer reads it).
 - **Second AVR device in HA.** HA also has a DLNA Digital Media Renderer
   device for the same AVR ("Family Room Receiver",
   `media_player.str_dn1040_6274c9`). It is a different integration (media
@@ -308,7 +305,8 @@ Merge only after you review the diff (see Security rules). Check
    e. If the status request is answered, later work could use it to poll
       the state now and then (as `kamkilt/sonyavr` does every 15 s).
 4. Done 13 Nov 2026: Marketplace finds updates on `main` (see Known
-   issues). Still to do: remove the deprecated `CONNECTION_CLASS` line.
+   issues). Done 29 Nov 2026: deprecated `CONNECTION_CLASS` line removed
+   (fork change 16).
 5. If the tests pass, think about pull requests to upstream for fixes 1, 2,
    4, 5, 8, 13 and 14.
 6. Possible later work: a reconfigure step (change IP without removing the
